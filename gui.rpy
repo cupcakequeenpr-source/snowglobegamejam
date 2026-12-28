@@ -25,7 +25,7 @@ define config.check_conflicting_properties = True
 ## The colors of text in the interface.
 
 ## An accent color used throughout the interface to label and highlight text.
-define gui.accent_color = '#ffffff'
+define gui.accent_color = '#505050'
 
 ## The color used for a text button when it is neither selected nor hovered.
 define gui.idle_color = '#6c6c6c'
@@ -35,35 +35,35 @@ define gui.idle_color = '#6c6c6c'
 define gui.idle_small_color = '#676767'
 
 ## The color that is used for buttons and bars that are hovered.
-define gui.hover_color = '#ffffff'
+define gui.hover_color = '#C5C5C5'
 
 ## The color used for a text button when it is selected but not focused. A
 ## button is selected if it is the current screen or preference value.
-define gui.selected_color = '#545454'
+define gui.selected_color = '#C5C5C5'
 
 ## The color used for a text button when it cannot be selected.
-define gui.insensitive_color = '#7070707f'
+define gui.insensitive_color = '#7a6f62'
 
 ## Colors used for the portions of bars that are not filled in. These are not
 ## used directly, but are used when re-generating bar image files.
-define gui.muted_color = '#66c1ff'
-define gui.hover_muted_color = '#99d6ff'
+define gui.muted_color = '#aeaeae'
+define gui.hover_muted_color = '#878787'
 
 ## The colors used for dialogue and menu choice text.
-define gui.text_color = '#404040'
-define gui.interface_text_color = '#404040'
+define gui.text_color = '#C5C5C5'
+define gui.interface_text_color = '#C5C5C5'
 
 
 ## Fonts and Font Sizes ########################################################
 
 ## The font used for in-game text.
-define gui.text_font = "DejaVuSans.ttf"
+define gui.text_font = "bernhardmodern.ttf"
 
 ## The font used for character names.
-define gui.name_text_font = "DejaVuSans.ttf"
+define gui.name_text_font = "bernhardmodernbold.ttf"
 
 ## The font used for out-of-game text.
-define gui.interface_text_font = "DejaVuSans.ttf"
+define gui.interface_text_font = "bernhardmodern.ttf"
 
 ## The size of normal dialogue text.
 define gui.text_size = 32
@@ -87,7 +87,7 @@ define gui.title_text_size = 75
 ## Main and Game Menus #########################################################
 
 ## The images used for the main and game menus.
-define gui.main_menu_background = "gui/main_menu.jpg"
+define gui.main_menu_background = "gui/main_menu.png"
 define gui.game_menu_background = "gui/game_menu.png"
 
 
@@ -171,7 +171,7 @@ define gui.button_text_insensitive_color = gui.insensitive_color
 
 ## The horizontal alignment of the button text. (0.0 is left, 0.5 is center, 1.0
 ## is right).
-define gui.button_text_xalign = 0.0
+define gui.button_text_xalign = 0.5
 
 
 ## These variables override settings for different kinds of buttons. Please see
@@ -211,7 +211,7 @@ define gui.choice_button_borders = Borders(113, 6, 113, 6)
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
 define gui.choice_button_text_xalign = 0.5
-define gui.choice_button_text_idle_color = '#707070'
+define gui.choice_button_text_idle_color = '#ffffff'
 define gui.choice_button_text_hover_color = "#ffffff"
 define gui.choice_button_text_insensitive_color = '#7070707f'
 
@@ -275,7 +275,7 @@ define gui.page_spacing = 0
 define gui.slot_spacing = 12
 
 ## The position of the main menu text.
-define gui.main_menu_text_xalign = 1.0
+define gui.main_menu_text_xalign = 0.5
 
 
 ## Frames ######################################################################
@@ -310,7 +310,7 @@ define gui.frame_tile = False
 ## bars, scrollbars, and sliders.
 define gui.bar_size = 29
 define gui.scrollbar_size = 14
-define gui.slider_size = 29
+define gui.slider_size = 26
 
 ## True if bar images should be tiled. False if they should be linearly scaled.
 define gui.bar_tile = False
@@ -318,7 +318,7 @@ define gui.scrollbar_tile = False
 define gui.slider_tile = False
 
 ## Horizontal borders.
-define gui.bar_borders = Borders(5, 5, 5, 5)
+define gui.bar_borders = Borders(6, 6, 6, 6)
 define gui.scrollbar_borders = Borders(5, 5, 5, 5)
 define gui.slider_borders = Borders(5, 5, 5, 5)
 

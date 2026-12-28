@@ -4,6 +4,21 @@
 
 init offset = -1
 
+init python:
+    def parallax_menu_func(trans, st, at, max_x=40, max_y=40):
+        x, y = renpy.get_mouse_pos()
+        # Normalize against 1440x1080 and clamp between -0.5 and 0.5
+        nx = max(-0.5, min(0.5, (float(x) / 1440.0) - 0.5))
+        ny = max(-0.5, min(0.5, (float(y) / 1080.0) - 0.5))
+
+        trans.xoffset = -nx * max_x
+        trans.yoffset = -ny * max_y
+        return 0
+
+transform menu_parallax(max_x=40, max_y=40):
+    subpixel True
+    align (0.5, 0.5)
+    function renpy.curry(parallax_menu_func)(max_x=max_x, max_y=max_y)
 
 ################################################################################
 ## Styles
@@ -24,9 +39,10 @@ style hyperlink_text:
 style gui_text:
     properties gui.text_properties("interface")
 
-
 style button:
     properties gui.button_properties("button")
+    activate_sound "audio/select.ogg"
+    hover_sound "audio/hover.mp3"
 
 style button_text is gui_text:
     properties gui.text_properties("button")
@@ -251,9 +267,7 @@ screen quick_menu():
             textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("Auto") action Preference("auto-forward", "toggle")
             textbutton _("Save") action ShowMenu('save')
-            textbutton _("Q.Save") action QuickSave()
-            textbutton _("Q.Load") action QuickLoad()
-            textbutton _("Prefs") action ShowMenu('preferences')
+            textbutton _("Options") action ShowMenu('preferences')
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -293,45 +307,25 @@ screen navigation():
         style_prefix "navigation"
 
         xpos gui.navigation_xpos
-        yalign 0.5
+        ypos 280
 
-        spacing gui.navigation_spacing
+        spacing 50
 
-        if main_menu:
-
-            textbutton _("Start") action Start()
-
-        else:
-
-            textbutton _("History") action ShowMenu("history")
-
+        if not main_menu:
             textbutton _("Save") action ShowMenu("save")
-
-        textbutton _("Load") action ShowMenu("load")
-
-        textbutton _("Options") action ShowMenu("preferences")
-
+            textbutton _("History") action ShowMenu("history")
+        else:
+            textbutton _("Load") action ShowMenu("load")
+            textbutton _("Options") action ShowMenu("preferences")
+            textbutton _("About") action ShowMenu("about")
         if _in_replay:
-
             textbutton _("End Replay") action EndReplay(confirm=True)
-
         elif not main_menu:
-
-            textbutton _("Main Menu") action MainMenu()
-
-        textbutton _("About") action ShowMenu("about")
-
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-
-            ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Help") action ShowMenu("help")
-
-        if renpy.variant("pc"):
-
-            ## The quit button is banned on iOS and unnecessary on Android and
-            ## Web.
+            textbutton _("Menu") action MainMenu()
+        if not renpy.variant("web"):
             textbutton _("Quit") action Quit(confirm=not main_menu)
 
+    add "film" at bln_add
 
 style navigation_button is gui_button
 style navigation_button_text is gui_button_text
@@ -350,32 +344,45 @@ style navigation_button_text:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 
+transform button_zoom:
+    on idle:
+        zoom 1.0
+    on hover:
+        linear 0.2 zoom 1.04
+
 screen main_menu():
 
-    ## This ensures that any other menu screen is replaced.
     tag menu
 
-    add gui.main_menu_background
+    add gui.main_menu_background at menu_parallax(max_x=40, max_y=40)
 
-    ## This empty frame darkens the main menu.
-    frame:
-        style "main_menu_frame"
+    add "gui/title.png" xalign 0.5 ypos 70 zoom 0.76
 
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
-    use navigation
+    vbox:
+        style_prefix "navigation"
+        xalign 0.5
+        ypos 785
+        spacing 27
 
-    if gui.show_name:
+        textbutton _("Roll: Episode X"):
+            action [
+                Pause(1.0),
+                Start()
+            ]
+            text_font "bernhardmodernbold.ttf"
+            at button_zoom
 
-        vbox:
-            style "main_menu_vbox"
+        textbutton _("Options"):
+            action ShowMenu("preferences")
+            text_font "bernhardmodernbold.ttf"
+            at button_zoom
 
-            text "[config.name!t]":
-                style "main_menu_title"
+        textbutton _("Quit"):
+            action Quit(confirm=not main_menu)
+            text_font "bernhardmodernbold.ttf"
+            at button_zoom
 
-            text "[config.version]":
-                style "main_menu_version"
-
+    add "film" at bln_add
 
 style main_menu_frame is empty
 style main_menu_vbox is vbox
@@ -471,8 +478,9 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     textbutton _("Return"):
         style "return_button"
-
         action Return()
+        text_color "#e8dec8"
+        text_hover_color "#f3c68f"
 
     label title
 
@@ -497,7 +505,7 @@ style game_menu_outer_frame:
     bottom_padding 34
     top_padding 135
 
-    background "gui/overlay/game_menu.png"
+    background "gui/game_menu.png"
 
 style game_menu_navigation_frame:
     xsize 315
@@ -727,8 +735,8 @@ style slot_button_text:
 screen preferences():
 
     tag menu
-
-    use game_menu(_("Preferences"), scroll="viewport"):
+    add "gui/game_menu.png"
+    use game_menu(_("Options"), scroll="viewport"):
 
         vbox:
 
@@ -739,7 +747,7 @@ screen preferences():
 
                     vbox:
                         style_prefix "radio"
-                        label _("Display")
+                        label _("Screen")
                         textbutton _("Window") action Preference("display", "window")
                         textbutton _("Fullscreen") action Preference("display", "fullscreen")
 
@@ -801,6 +809,9 @@ screen preferences():
                         null height gui.pref_spacing
 
                         textbutton _("Mute All"):
+                            xpos -187
+                            ypos 50
+                            text_size 60
                             action Preference("all mute", "toggle")
                             style "mute_all_button"
 
@@ -1149,7 +1160,7 @@ screen confirm(message, yes_action, no_action):
 
     style_prefix "confirm"
 
-    add "gui/overlay/confirm.png"
+    add "gui/game_menu.png"
 
     frame:
 
@@ -1548,11 +1559,11 @@ style nvl_window:
 
 style main_menu_frame:
     variant "small"
-    background "gui/phone/overlay/main_menu.png"
+    background "gui/main_menu.png"
 
 style game_menu_outer_frame:
     variant "small"
-    background "gui/phone/overlay/game_menu.png"
+    background "gui/game_menu.png"
 
 style game_menu_navigation_frame:
     variant "small"

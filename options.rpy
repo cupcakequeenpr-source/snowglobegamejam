@@ -17,11 +17,14 @@ define config.name = _("The Dead Zone")
 
 define config.default_fullscreen = True
 
+define config.end_splash_transition = Dissolve(1.5)
+
 ## Determines if the title given above is shown on the main menu screen. Set
 ## this to False to hide the title.
 
 define gui.show_name = False
 
+define config.mouse = { 'default' : [ ('gui/cursor.png', 0, 0)]}
 
 ## The version of the game.
 
@@ -31,7 +34,13 @@ define config.version = "1.0.0"
 ## Text that is placed on the game's about screen. Place the text between the
 ## triple-quotes, and leave a blank line between paragraphs.
 
-define gui.about = _p("""
+define gui.about = _p("""Made by Team Cup of Snow for the {a=https://itch.io/jam/deadstray-studios-winter-2026-jam/}DeadStray Studios - Winter 2026 Jam{/a}. Heavily inspired by the anthology television series "The Twilight Zone" by Rod Serling, airing from 1959 to 1964.
+
+Music and SFX mostly taken from Pixabay, Freesound, YouTube, and other sources. Credits to their original owners.
+
+Writing and some Programming done by cuppy.
+
+Writing, Programming, Art, and Sound Design done by Icey.
 """)
 
 
@@ -64,7 +73,7 @@ define config.has_voice = True
 ## the player is at the main menu. This file will continue playing into the
 ## game, until it is stopped or another file is played.
 
-# define config.main_menu_music = "main-menu-theme.ogg"
+define config.main_menu_music = "<volume 0.86>music/maintheme.ogg"
 
 
 ## Transitions #################################################################
