@@ -35,8 +35,16 @@ label villagescene:
     menu:
         "Get me out of here NOW. Whatever you are."
             $ attitude -= 1
+            show e angryspeaking at left
+            e "I'm e. I seriously don't want to be here, just show me your nearest airport please."
+            show e angry at left
+            show amelia shockspeaking
+            amelia "Thats not very kind of you! But okay... I can take you to city hall for now, maybe the mayor can temper your worries. I'm sure you'll love it here in due time!"
+            show amelia nervous
+            jump cityhallscene
 
 
+   
 
         "How can I get home, can you help me?"
             $ attitude += 1
@@ -48,17 +56,17 @@ label villagescene:
             show amelia shock at center
             show e confusedspeaking at left
             e "Alright..."
+            jump cityhallscene
 
-    jump cityhallscene
+label cityhallscene:
+    //mayor yap, questioning mayor and the locals, after that jumps to village bg scene again (or in front of a shop showing potential job if they stay)
 
-label cityhallscene
+label shoporvillagebgscene:
+//here just some chatter before they take protag to new home
 
-
-
-    
-
-    
-
+label newhomescene:
+//as they get ready for bed or wakeup, big choice occurs; stay or act
+   
 
 label stayending:
 
