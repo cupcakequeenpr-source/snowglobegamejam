@@ -1,6 +1,4 @@
-﻿default positive = 0
-default negative = 0
-
+﻿default attitude = 0
 
 label start:
     stop music
@@ -36,9 +34,12 @@ label villagescene:
 
     menu:
         "Get me out of here NOW. Whatever you are."
+            $ attitude -= 1
+
+
 
         "How can I get home, can you help me?"
-            $ positive += 1
+            $ attitude += 1
             show e confusedspeaking at left
             e "I'm e..Where exactly is Sweet Village? How can I get home to Peru?"
             show e confused
