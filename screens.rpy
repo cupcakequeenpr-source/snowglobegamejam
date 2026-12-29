@@ -1666,3 +1666,31 @@ style slider_vbox:
 style slider_slider:
     variant "small"
     xsize 675
+
+    ##popup screen inspired by the walking dead game
+
+screen popup(message):
+    zorder 100
+
+    text "[message]":
+       at msg_fade
+       size 20
+       color "#36454F"
+       outlines [(2, "#FFFFFF", 1, 1) ] 
+
+    timer 3.0 action Hide("popup")
+
+transform msg_fade:
+    xalign 0.03
+    yalign 0.04
+    on show:
+        alpha 0.0
+        linear 0.3 alpha 1.0
+    on hide:
+        linear 0.5 alpha 0.0
+
+
+
+
+
+

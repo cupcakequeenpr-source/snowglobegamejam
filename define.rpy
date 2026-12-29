@@ -6,6 +6,7 @@ default bwcasual = "Danger"
 default plfull = "Officer Phonograph"
 default plshort = "Officer Graphy"
 default plcasual = "Graphy"
+default pcfull = "Penny Pencil"
 
 label updt_chrnames:
 
@@ -33,6 +34,7 @@ define bw = Character("[bwshort]")
 define pl = Character("Officer")
 define pla = Character("[plshort]")
 define vh = Character("Mayor")
+define pc = Character("Waitress")
 
 ### BGs
 
