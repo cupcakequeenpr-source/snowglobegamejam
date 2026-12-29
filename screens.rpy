@@ -5,20 +5,57 @@
 init offset = -1
 
 init python:
+    renpy.music.register_channel("noise", mixer="static", loop=True, stop_on_mute=False)
+    renpy.music.set_volume(0.6, channel="noise")
+
+label after_load:
+    play noise "audio/static.ogg" loop if_changed
+    return
+
+init python:
     def parallax_menu_func(trans, st, at, max_x=40, max_y=40):
         x, y = renpy.get_mouse_pos()
-        # Normalize against 1440x1080 and clamp between -0.5 and 0.5
         nx = max(-0.5, min(0.5, (float(x) / 1440.0) - 0.5))
         ny = max(-0.5, min(0.5, (float(y) / 1080.0) - 0.5))
 
         trans.xoffset = -nx * max_x
         trans.yoffset = -ny * max_y
-        return 0
+        return 0 / 24.0
 
 transform menu_parallax(max_x=40, max_y=40):
     subpixel True
     align (0.5, 0.5)
     function renpy.curry(parallax_menu_func)(max_x=max_x, max_y=max_y)
+
+screen namestyle():
+
+    tag menu
+    add "gui/game_menu.png"
+
+    vbox:
+        spacing 27
+        xalign 0.5
+        yalign 0.5
+
+        text "{size=50}Viewers can choose whether the names of our fellow characters\nwill follow their object names themselves, or use human-style\nnames if you wish for total immersion. What will it be?{/size}"
+
+        textbutton "Object (Danger Sign, Bell)":
+            action [
+                SetField(persistent, "name_style", "obj"),
+                SetField(persistent, "name_style_chosen", True),
+                Return()
+            ]
+            at button_zoom
+
+        textbutton "Realistic (Berry, Lumi)":
+            action [
+                SetField(persistent, "name_style", "real"),
+                SetField(persistent, "name_style_chosen", True),
+                Return()
+            ]
+            at button_zoom
+
+    add "film" at bln_add
 
 ################################################################################
 ## Styles
@@ -351,11 +388,9 @@ transform button_zoom:
         linear 0.2 zoom 1.04
 
 screen main_menu():
-
     tag menu
-
+    on "show" action Play("noise", "audio/static.ogg", loop=True)
     add gui.main_menu_background at menu_parallax(max_x=40, max_y=40)
-
     add "gui/title.png" xalign 0.5 ypos 70 zoom 0.76
 
     vbox:
@@ -757,6 +792,13 @@ screen preferences():
                     textbutton _("Unseen Text") action Preference("skip", "toggle")
                     textbutton _("After Choices") action Preference("after choices", "toggle")
                     textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
+                
+                if persistent.namsty_chs:
+                    vbox:
+                        style_prefix "radio"
+                        label "Character Names"
+                        textbutton _("Object") action SetField(persistent, "name_style", "obj")
+                        textbutton _("Realistic") action SetField(persistent, "name_style", "real")
 
                 ## Additional vboxes of type "radio_pref" or "check_pref" can be
                 ## added here, to add additional creator-defined preferences.

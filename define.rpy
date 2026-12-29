@@ -1,8 +1,42 @@
 ﻿### Characters
 
-define e = Character("Eileen")
+default bwfull = "Danger Sign"
+default bwshort = "Danger Sign"
+default bwcasual = "Danger"
+default plfull = "Officer Phonograph"
+default plshort = "Officer Graphy"
+default plcasual = "Graphy"
+
+label updt_chrnames:
+
+    if persistent.name_style == "obj":
+        $ bwfull = "Danger Sign"
+        $ bwshort = "Danger Sign"
+        $ bwcasual = "Signy"
+    else:
+        $ bwfull = "Berry Wornning"
+        $ bwshort = "Berry"
+        $ bwscasual = "Berry"
+
+    if persistent.name_style == "obj":
+        $ plfull = "Officer Phonograph"
+        $ plshort = "Officer Graphy"
+        $ plcasual = "Graphy"
+    else:
+        $ plfull = "Officer Vaara"
+        $ plshort = "Officer Eino"
+        $ plcasual = "Eino"
+
+    return
+
+define bw = Character("[bwshort]")
+define pl = Character("Officer")
+define pla = Character("[plshort]")
+define vh = Character("Mayor")
 
 ### BGs
+
+image bg snowyforest = "images/backgrounds/forest.png"
 
 ### Other
 
