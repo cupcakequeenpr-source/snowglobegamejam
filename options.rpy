@@ -16,7 +16,7 @@ define config.developer = True
 ##
 ## The _() surrounding the string marks it as eligible for translation.
 
-define config.name = _("The Dead Zone")
+define config.name = _("The Dark Zone")
 
 define config.default_fullscreen = True
 
@@ -51,7 +51,7 @@ Writing, Programming, Art, and Sound Design done by Icey.
 ## distribution. This must be ASCII-only, and must not contain spaces, colons,
 ## or semicolons.
 
-define build.name = "TheDeadZone"
+define build.name = "TheDarkZone"
 
 
 ## Sounds and music ############################################################
@@ -157,7 +157,7 @@ default preferences.afm_time = 15
 ## This generally should not be changed, and if it is, should always be a
 ## literal string, not an expression.
 
-define config.save_directory = "TheDeadZone-1798424776"
+define config.save_directory = "TheDarkZone-1798424776"
 
 
 ## Icon ########################################################################
