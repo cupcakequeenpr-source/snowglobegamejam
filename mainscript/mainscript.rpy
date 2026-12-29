@@ -133,8 +133,8 @@ label village:
         "Be agitated.":
             $ attitude -= 1
             window show
-            "I'm afraid it is none of your business."
-            "Just tell me how I can leave this goddamn town, village, whatnot of yours!"
+            bw "I'm afraid it is none of your business."
+            bw "Just tell me how I can leave this goddamn town, village, whatnot of yours!"
             "Instantly I regretted my words, since I forgot he's a police officer."
             "But surprisingly, he only bore a frown. Not a disappointed frown either."
             pl "That's not very civilized of you, mister!"
@@ -177,7 +177,7 @@ label mayrhall:
     "After a few minutes, me and [plshort] were already standing by the mayor's office."
     // mayor yap, questioning mayor and the locals, after that jumps to village bg scene again (or in front of a post office showing potential job again if they stay)
 
-label shoporvillagebgscene:
+label shopbgscene:
     // here just some chatter before they take protag to new home
 
 label newhomescene:
