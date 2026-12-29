@@ -175,13 +175,13 @@ label mayrhall:
     pause 1.7
     window show
     "After a few minutes, me and [plshort] were already standing by the mayor's office."
-    ### mayor yap, questioning mayor and the locals, after that jumps to village bg scene again (or in front of a post office showing potential job again if they stay)
+    // mayor yap, questioning mayor and the locals, after that jumps to village bg scene again (or in front of a post office showing potential job again if they stay)
 
 label shoporvillagebgscene:
-    ### here just some chatter before they take protag to new home
+    // here just some chatter before they take protag to new home
 
 label newhomescene:
-    ### as they get ready for bed or wakeup, big choice occurs; stay or act
+    // as they get ready for bed or wakeup, big choice occurs; stay or act
    
 
 label stayending:
