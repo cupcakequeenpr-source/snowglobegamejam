@@ -35,6 +35,7 @@ label villagescene:
     menu:
         "Get me out of here NOW. Whatever you are."
             $ attitude -= 1
+            //attitude will affect certain dialogue from npcs, nicer = more likely to believe/trust protag and kinder dialogue, neg attitude is opposite
             show e angryspeaking at left
             e "I'm e. I seriously don't want to be here, just show me your nearest airport please."
             show e angry at left
@@ -42,9 +43,6 @@ label villagescene:
             amelia "Thats not very kind of you! But okay... I can take you to city hall for now, maybe the mayor can temper your worries. I'm sure you'll love it here in due time!"
             show amelia nervous
             jump cityhallscene
-
-
-   
 
         "How can I get home, can you help me?"
             $ attitude += 1
