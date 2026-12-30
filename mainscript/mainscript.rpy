@@ -1,32 +1,40 @@
 ﻿default attitude = 0
 
 label start:
+    window hide
+    $ renpy.music.set_volume(0.34, channel='typwr')
     $ renpy.music.play("audio/static.ogg", channel="noise", loop=True, if_changed=True)
     stop music
-    scene black
+    scene bg black
     show film at bln_add
     $ renpy.pause(2.4, hard=True)
     if not persistent.namsty_chs:
         call screen namestyle with dissolve
         call updt_chrnames
     $ renpy.pause(4.0, hard=True)
-    show text "{size=38}Episode X: Village Sweet Village{/size}" with dissolve
+    show text "{size=80}Episode X: Village Sweet Village{/size}" with dissolve
     $ renpy.pause(5.0, hard=True)
     hide text
     with dissolve
     $ renpy.pause(3.7, hard=True)
-    "Witness a clueless postman named [bwfull], one whose route used to end at screen doors and magnolias."
-    "Maybe a trip to a bar if he's hankering for a sip after a long day."
-    "That is until the trip made the pavement vanish, and left him standing knee-deep in harsh winter."
-    "No memory of the crossing, no map for the thaw, only the quiet pull of something tucked inside the pines where the stoves never cool and nobody ever packs a bag."
-    "In just a moment, [bwshort] will learn the oldest price of contentment..."
-    "Where a place gives you everything you didn't know you were missing, and where you may never find the road that lets you leave such certain place."
+    intr "Consider, if you will, a man whose profession is to carry messages from one place to another."
+    intr "A man acquainted with the comforting notion that somewhere, at the end of every journey, there is a place to arrive."
+    intr "His name is [bwfull]."
+    intr "A mailman by trade, and a stranger by circumstance."
+    intr "And, at present, a rather unfortunate guest of a place that appears to have no particular interest in letting him go."
+    intr "For [bwformal], the answer will soon become apparent."
+    intr "With no memory of the crossing, and no map for the thaw, only the quiet pull of something tucked inside the pines is what awaits."
+    intr "Where the stoves never cool and nobody ever packs a bag."
+    intr "A simple enough predicament, perhaps. "
+    extend "But then again, simple predicaments have a peculiar habit of becoming anything but."
     window hide
     pause 2.0
-    scene bg snowyforest
+    play sound "audio/forest.ogg" volume 0.18 fadein 1.0 loop
+    scene cg bw at cgzoomout(duration=15.0)
     show film at bln_add
     with dissolve
     pause 1.5
+    window show
     "My senses picked up a faint, distant howl of the wind with an almost low, imperceptible rumbling that my body could hear."
     "The floor was fluffy, but cold. "
     extend "Very cold."
@@ -37,6 +45,13 @@ label start:
     bw "Ugh."
     bw "Good heavens, has the neighbor opened my window again, or..."
     "Gradually the picture faded in, even if it was all blurry."
+    window hide
+    pause 0.7
+    scene bg snowyforest
+    show film at bln_add
+    with dissolve
+    pause 1.5
+    window show
     "White sheets of landscape filled my sight, interrupted by dark vertical silhouettes standing proudly into the sky."
     bw "Goddamnit..."
     "Attempting to sit up, I press against the soft ground, attempting to lift myself onto my feet."
@@ -56,6 +71,7 @@ label start:
     bw "I know I wished for peace and quiet, but this is rattling my cage."
     "I looked down at myself."
     "My scarf was slightly disheveled, but otherwise intact. My leather bag is dusty, my hat has dampened, and there were traces of snow along my body."
+    play audio "audio/shake.ogg" volume 1.6
     "I opened my bag, and still carried my essentials too. "
     extend "Wallet, keys, random envelopes, and a handkerchief."
     bw "Wonderful, at least I'm in one piece."
@@ -79,6 +95,11 @@ label start:
     "Even fences lined each side, and no inanimate tree would dare chopping itself down to decorate it."
     bw "Appears rather mysterious."
     bw "But I'll take all of the chances I get."
+    play audio "audio/snowsteps.ogg" volume 1.7
+    stop sound fadeout 1.6
+    scene bg sky
+    show film at bln_add
+    with dissolve
     "So slowly and steadily, I trudged through the deep snow and followed this peculiar route through the trees."
     "The adventure itself came short of exhilirating. "
     extend "The forest was strangely quiet, save for the occasional rustle of branches."
@@ -88,50 +109,45 @@ label start:
     "I kept on conversing with myself, ignoring my own heeds."
     "Eventually with the forest behind me, I saw faint golden lights in the distance, enough to make me stop and stare in excitement."
     bw "Is that, a settlement?"
-    "Unless it's a bunch of fireflies, it sure appeared like it."
+    "Unless it's a bunch of fireflies, it sure appeared as one."
     bw "Yes! Civilization!"
     bw "Oh thank heavens, I'm not in the middle of nowhere after all."
-    "Adjusting my hat and bag, I doubled my speed over to the town, as I watched it grow closer."
-    window hide
+    "Adjusting my hat and bag, I doubled my speed over to the town situated in the middle of flat terrain, seeing it grow closer."
     jump village
 
 label village:
+    window hide
     pause 0.7
+    play sound "audio/children.ogg" volume 0.5 fadein 1.4 loop
+    play music "music/villagesong.ogg" volume 0.4 fadein 1.4 loop
     scene bg mainstreet
     show film at bln_add
     with dissolve
     pause 1.7
     window show
-    "As snowfall began falling rapidly to touch the ground, what opened beyond my eyes was nothing like the city I've spent my whole lifetime in."
+    "As snowfall began falling rapidly onto the fluffy ground, what opened beyond my eyes was nothing like the city I've spent my whole lifetime in."
     "It was a picturesque town full of color, where shops and houses lined the streets, and decorative garlands hung between them."
     "Small lanterns illuminated the walkways, and colorful ribbons have been tied around the lampposts, giving it a very festive vibe for the month."
     "Several residents walked through the square, carrying baskets and greeting one another."
     "A group of children were playing in the snow nearby."
-    "Somewhere in the distance too, a cheerful melody played through loudspeakers across town."
-    "This place seems unusually lively for such a cold morning."
-    show bw_scanning at left with moveinleft
+    "Somewhere in the distance too, a cheerful melody livened up the town through loudspeakers. "
+    extend "Despite the lack of any thereof."
+    "This place seems unusually joyful for such a cold morning."
     bw "Goodness, they've certainly gone to some trouble with the decorations."
     bw "Ribbons, lanterns, wreaths..."
     bw "I would live here if I could, but I must focus on the bigger issue first."
     "I approached an object standing nearby, and turns out, he was a police officer."
-    show pl_scanning at right with moveinright
     "He wore a police hat with a thick belt of gear and an ID, and was standing there, observing the morning activities."
-    show bw_asking at left 
     bw "Excuse me, officer, sir?"
     "Seeing me, he already had a welcoming smile on him."
-    show pl_smile at right
     pl "Fine morning mister, I don't think I've ever seen you here before, you must be new!"
-    show bw_sarcastic at left
     bw "Well, I suppose that's putting it mildly."
     "Do I really look that foreign? Wow."
-    show bw_asking at left
     bw "If I may trouble you, mind you tell me where exactly I am?"
     pl "Why, you're in Lumikylä of course! The most pleasant village you never want to leave!"
-    show bw_confused at left
     bw "Lumi what now?"
     pl "Lumikylä! It's Finnish for \"Snow Village\". Are you implying you do not know it?"
     bw "I don't even know what \"Finnish\" is. Are we anywhere in America?"
-    show pl_laugh at right
     "He chuckled, clearly amused."
     pl "Well it matters less than you think. So tell me, what brings you here? I don't think I've ever seen a new face here... well ever!"
     "When I traversed here, I assumed I would be the nosy one. "
@@ -141,136 +157,207 @@ label village:
         "Be agitated.":
             $ attitude -= 1
             window show
-            show bw_annoyed at left
             bw "I'm afraid it is none of your business."
             bw "Just tell me how I can leave this goddamn town, village, whatnot of yours!"
             "Instantly I regretted my words, since I forgot he's a police officer."
             show screen popup("The officer did not appreciate that.")
             "But surprisingly, he only bore a frown. Not a disappointed frown either."
-            show pl_frown at right
             pl "That's not very civilized of you, mister!"
             "I rolled my eyes and crossed my arms. "
             extend "I was getting sort of impatient."
             pl "But okay... I can assist you to city hall for now. Maybe the mayor can temper your worries!"
-            pl "We do advise you stay. We're sure this town can satisfy you someway in due time!"
+            pl "We do advise you stay. We're sure this community can satisfy you someway in due time!"
             bw "Great, lead the way then, sir."
+            scene bg sky
+            show film at bln_add
+            with dissolve
             "After the tension has subsided, the police officer personally led me through the lit streets, passing by locals handling their day-to-day routines."
             jump mayrhall
 
         "Stay composed.":
             $ attitude += 1
             window show
-            show bw_confused at left
             bw "I don't know. All I recall was going home, fainting, and waking up in a forest near here."
             bw "I really wish to go home. I have a job, and a family to return to..."
             show screen popup("The officer appreciated your honesty.")
             "He bit his lip, formulating something in his mind before responding swiftly."
-            show pl_sympathy at right
             pl "Oh dear, I apologize for your circumstances."
             pl "Perhaps if you let me assist you to the city hall, maybe the mayor can help you get settled!"
             pl "You can rest up, take the scenery in, and we'll figure the rest out soon!"
             bw "Alright then, sir..."
-            "After a short reassurance in the middle of the square, the police officer made sure to stick to the route to town hall while I stuck behind."
+            scene bg sky
+            show film at bln_add
+            with dissolve
+            "After a short reassurance in the middle of the square, the police officer made sure to stick to the route to townhall while I stuck behind."
             "Sure is a way for a better look into the people I might manage with soon."
             jump mayrhall
+
+# No sprites for protag because first person. Add the sprites in for the police officer later
 
 label mayrhall:
     "And it's as if everywhere I go, it was bustling like a fish market. "
     extend "Except fish markets are grimier than this."
-    show pl_smile at right
     pl "Oh, I almost forgot! I allow you to call me [plfull], or just [plcasual]."
     pla "What about you?"
     bw "[bwfull]."
     pla "A very sweet name your parents gave!"
-    show bw_annoyed at left
-    bw "Don't talk about my parents."
+    bw "I believe my parents are none of your concern."
     window hide
     pause 0.7
+    stop sound fadeout 1.4
+    stop music fadeout 1.4
     scene bg mayrhall
     show film at bln_add
     with dissolve
     pause 1.7
     window show
-    "After a few minutes, me and [plshort] were already standing by the mayor's office."
-    pl "Now, I don't know if the mayor is in, but it never hurts to knock, does it?"
-    vh "Come in!"
-
-    scene bg mayroffice
-    show film at bln_add
-    with dissolve
-    window show
-    vh "Now who would you be?"
-    bw "My name is [bwfull]. I'm a postman, and I woke up in a forest near here. Do you know the nearest bus station or train station?"
-    "The mayor furrows his brow, and looks at me with a concerned expression. Almost as if he couldn't comprehend what I just said."
-    vh "The roads are closed due to the snow, and I don't remember the last time a bus or train came through here. But if you're looking for work, we do have a few job openings in town. We could use a postman, especially with Christmas coming up."
-    "He smiles warmly, and gestures towards a chair for me to sit in."
-    bw "I don't think you quite understand. I have a family and a home to return to. I just need to find a way back."
-    vh "I understand your predicament sir, I can reach out to the city, but with the roads closed, it may take some time. In the meantime, we can offer you a place to stay. It's really not so bad here, and we have a lot of friendly people in town."
-    "The mayor leans in intentionally with a sweet grin."
-    vh "Trust me, I don't think you'll want to leave once you get settled in. Lumikylä is a wonderful place to live, I think you'll find it quite charming, if I say so myself."
+    "After a few minutes, me and [plshort] were already standing by the municipal office, with the mayor herself by the desk."
+    "It feels weird standing in such a bureaucratic place only minutes after entering. "
+    extend "It's as if I've done a heinous crime."
+    "The mayor shifted to look at us two, and like [plfull], gave me a big upbeat grin."
+    vh "Oh why hello there! Mind telling who our fine visitor here is?"
+    "Is it my appearance? It must be my appearance..."
+    bw "Good day [vhfull], if I am correct. I'm [bwfull], and I woke up in a forest nearby and found your settlement here."
+    bw "Is there a bus station here, or a train station? Any service out of town?"
+    "The mayor furrowed her brow, mixing it with a concerned expression, almost as if what I asked was incomprehensible."
+    vh "Our village hasn't had road access for years, and it's hard recalling any bus or train coming through here."
+    vh "Why the bizarre question anyway? I can't fathom anyone wanting to once they're settled in."
+    "She warmly gestures towards a chair I can sit on."
+    bw "Well I apologize Ms. Mayor, but you must be mistaken."
+    bw "I have a family, and a home someplace else."
+    bw "I have an entire city I want to return to, where everything I've ever done is still there. "
+    extend "It doesn't even snow there!"
+    bw "So please, I want to go back."
+    vh "I understand your predicament [bwformal], but without service, it may take some time."
+    vh "In the meantime, we can arrange you a place to stay. "
+    extend "And if you're looking for work, we {i}do{/i} have open applications for another mailman."
+    "Wait, free housing and my job back? That's absurdly convenient."
+    vh "Besides, you might find it undoubtedly pleasing here with the friendly people in the community."
+    "Keeping a sweet smile, she leaned in intentionally."
+    vh "Trust us. "
+    extend "We don't know what's out there, so it's for your own safety."
+    vh "Lumikylä is {i}wonderful{/i}. It's a charming place, if I say so myself."
+    vh "But let's not get carried away with boasting."
+    "A chuckle escaped her throat, while [plshort] giggled alongside. "
+    extend "I was close to forgetting he was still in our room."
     menu:
         "Question the mayor.":
             $ attitude -= 1
-            bw "I get the feeling that you are trying to keep me here, and I'm afraid I don't give a shit about living in a borderline christmas postcard. I need to find a way back home."
-            show popup("The mayor does not appreciate your lack of trust.")
-            vh "I-I assure you, sir, I have no intention of keeping you here against your will. I just want to help you find a place to stay while we figure out how to get you back home."
-            "The mayor sighs, and looks down at his hands in disappointment. He genuinely seems concerned for my well-being. Maybe I am the crazy one here."
+            bw "I have a slight suspicion you're imprisoning me in this village you govern."
+            bw "And sorry, but I'm not too keen in staying in a borderline Christmas postcard with citizens forced into happiness."
+            bw "I admire the decorations, but you'll have to take someone's life if it means me staying."
+            show screen popup("She does not seem to appreciate your lack of trust.")
+            "The mayor sighs, looking down at the floor in disappointment."
+            vh "I-I assure you, [bwformal], I do not intend to irritate anyone."
+            vh "We all have free will, and I just want to help new faces into fitting in while we figure everything else out."
+            "She genuinely appears concerned for my well-being."
+            "Am I the crazy one? It can't be..."
             if attitude < 0:
-                pl "Sir, please calm down. The mayor is only trying to help you."
-            
-            vh "In the meantime, I think you should take a look around town, and I'll have emergency lodging arranged for you by end of day."
-            bw "Thanks."
-            "I leave both the mayor and police officer behind, and head out into the town square to take in the sights and sounds of Lumikylä as I wait for the mayor to arrange lodging for me and contact the city for help."
-            jump busystreetbgscene
+                pla "Please [bwshort], calm your nerves down. "
+                pla "[vhfull] only wants to help. Don't be a wet rag on her."
+                bw "Do {i}not{/i} \"[bwshort]\" me, officer."
+                "Nothing else but a shallow exhale came out him."
+            vh "In the meantime, I think you should take a look around while we arrange your housing in an hour or less."
+            bw "Well, as if I have a choice."
+            jump village2
 
         "Ask about the town.":
             $ attitude += 1
-            bw "What can you tell me about Lumikylä?"
-            show popup("The mayor seems to appreciate your interest in the community.")
-            vh "Well, it's a small town, but we have a strong sense of community. We have a lot of local businesses, and we try to support each other as much as possible. We also have a lot of events throughout the year, especially during the winter months. It's a great place to live, and I'm proud to be the mayor here."
-            ##add more than transition to busystreetbgscene
-            jump busystreetbgscene
+            bw "If you say so, then what can you share me about, you know."
+            show screen popup("She seems to be fond of your interest.")
+            vh "Lumikylä? Well I'm thrilled!"
+            "That sure made her start talking."
+            vh "It's a small village between forests, plains, and hills, but we have a strong sense of community."
+            vh "There are a lot of local businesses to satisfy oneself until the next century, and we support each other like family as much as possible."
+            vh "Mind I also share the upcoming Christmas party our whole village will be holding this week?"
+            vh "It's why I'm honored to be represented as the mayor here. "
+            extend "It brings me pride and joy, staying somewhere I'm most familiar in."
+            "Was I just forcefed a tourism advertisement about it? "
+            extend "I can't guess whether it really persuaded me, but..."
+            bw "I see."
+            vh "Oh! It's best if you head outside and get comfortable with the sights while we take care of your quarters."
+            bw "As you wish, Mayor."
+            jump village2
 
         "Stay silent.":
-            "I survey the mayor's office, taking in the details of the room. The walls are adorned with various awards and certificates, and there are several framed photographs of the mayor with different people. He's proud of his little town."
-            vh "You alright sir?"
-            bw "Yes, yes. Sorry, I was just taking in the details of your office. It's quite impressive."
-            vh "Thank you, I'm very proud of my town and the work we do here. We have a great community, and I'm always looking for ways to improve it."
-            ##add more than transition to busystreetbgscene
-            jump busystreetbgscene
+            "I didn't bother with humoring the mayor any further, so I simply surveyed her area."
+            "For a small town in the middle of nowhere, it was adorned with various awards and certificates, and several framed photographs of her with different locals."
+            "She really is gratified of her town."
+            "Not as institutional as my mind says otherwise. "
+            extend "It's closer to 'homey.'"
+            vh "[bwformal]? Is there any trouble?"
+            bw "Oh don't fret. I was just admiring the office you've decorated."
+            vh "I'm delighted you noticed!"
+            vh "I sure am proud of my town and the work we do here. "
+            extend "We have a great community, and I'm always looking for ways to improve it."
+            vh "For example, a new mailman."
+            "I groaned at the last word."
+            bw "Mind I exit your hall now, [vhfull]?"
+            vh "Yes you may, [bwfull]. "
+            extend "And as friendly advice, you should check out our local businesses while we prepare your accommodation."
+            vh "You might be here for a while."
+            "I shook my head, reaching for the door handles behind me as swiftly as my arms allowed it."
+            jump village2
 
-    ## mayor yap, questioning mayor and the locals, after that jumps to village bg scene again (or in front of a post office showing potential job again if they stay)
+label village2:
+    "Without further assistance, I took my own autonomy to leave both of them behind, and head out into the town square to take in the sights and sounds of..."
+    "However you pronounce the name again."
+    "I need to get away from authority for a bit..."
+    play sound "audio/children.ogg" volume 0.5 fadein 1.4 loop
+    play music "music/villagesong.ogg" volume 0.4 fadein 1.4 loop
+    scene bg sky
+    show film at bln_add
+    with dissolve
+    "I take in the busy streets of the snowy wonderland, as people went with their daily lives."
+    "The music kept blasting, the children kept playing, and the rest of the women and gentlemen kept their stride, with not a single frown on sight."
+    "This village really is alive, almost perfectly catered, and I can't help but feel something about it."
+    "Will I ever find my way out?"
+    "..."
+    "I stand on the side of the street, observing what everyone was doing to fill the day."
+    "Some were carrying groceries, others were chatting with friends, and every shop I saw had their lights on, booming with customers."
+    pc "Isn't it so nice, mister?"
+    "Slightly startled, I turn to see a young girl grinning from eye to eye, her body tilted up to me."
+    bw "Little girl, do you not have a parent to attend to?"
+    pc "Me and my friends were playing tag, but I saw you, so I came over!"
+    pc "Are you new here? I've never seen a face like yours before."
+    bw "It appears so. "
+    extend "It's definitely different from what I'm used to."
+    pc "Are you going to stay? Everyone who enters Lumikylä always stays."
+    pc "We never know what's out there, but it's incredible here!"
+    bw "I'm not sure yet. I just woke up with no recollection, and I'm trying to figure out my next course of action."
+    "The girl paused for one moment, lost in thought, before giving a fair nod."
+    bw "Oh, little miss, do you happen to know where the post office is? I'm told to find work there for the time being."
+    pc "Yes mister, it's just down the street. You can't miss it."
+    bw "Much appreciated."
+    "Taking her words into directions, I marched down the blanketed roads while sightseeing the brightly decorated homes and stores in the process."
+    jump postoffice
 
-label busystreetbgscene:
-    scene bg busystreet
-    "I take in the busy street scene, with people bustling about, going about their daily routines. The town seems to be alive, almost picturesque, and I can't help but feel a sense of curiosity about this place."
-    "I stand on the side of the street, observing the locals as they go about their day. Some are carrying groceries, others are chatting with friends, and a few kids are making snowmen."
-    pc "It's nice right?"
-    "I turn to see a woman in a candy striped uniform, as if its 1950s, with a warm smile on her face."
-    bw "I've never been to a town like this before. It's definitely different from what I'm used to."
-    pc "I'm Penny, a waitress at the diner down the street. Are you going to stay?"
-    bw "I'm not sure yet. I just woke up here, and I'm trying to figure out how to get back home."
-    pc "Wow, thats strange."
-    "Penny pauses for a moment, lost in thought, before continuing."
-    pc "Huh, now that I think about it, I've never met anyone from outside of Lumikylä. I guess you are the first one!"
-    bw "Do you know where the post office is? I might be able to find some work there while I figure things out."
-    pc "Sure, it's just down the street. You can't miss it."
-    bw "Thanks, Penny. I appreciate it."
-    "I head down the street, following Penny's directions, and soon find myself in front of the post office. The building is quaint, with a small sign above the door that reads 'Lumikylä Post Office'."
-    ##can add more locals, didn't feel right putting them in mayors office since why would ppl just hangout at the mayors office (only office workers would), more variety of people in the street as he searches for post office
-    
+    ##can add more locals here, so more variety of people in the street as he searches for post office. Doesn't need to have sprites, just names.
+
+label postoffice:
+    window hide
+    pause 0.7
     scene bg postoffice
+    show film at bln_add
+    with dissolve
+    pause 1.7
+    window show
+    "Soon I found myself standing sternly in front of the new workplace I would clock in if I sure am staying."
+    "The building was quaint and built with angrily red brick. There's also a small sign above the door that reads 'Lumikylä Post Office.'"
 
-    ##chats with postal worker, they offer a job, then pl comes in letting bw know lodging is ready, then major choice occurs: follow him to new home and stay forever in the boring cycle, or start the questioning of locals and find the truth behind this town yourself
-
-    
+    ##Chats with postal worker (also can have no sprite) and offers job, then the officer (or another random local) comes in saying lodging is ready, then major choice occurs
+    ##Follow him to new home and stay forever in the boring cycle, or (see actending)
 
     ## here just some chatter before they take protag to new home
 
 label stayending:
 
+    ##Berry decides to stay after all (Not the intended ending, maybe ends off weirdly)
 
 label actending:
 
+    ##Cuppy's Idea: Start questioning and find the truth behind this town yourself
+    ##Icey's Idea: Try rallying the locals to leave with you, maybe fail, and just run to nowhere, but then hit an invisible barrier
+    ##Whatever it is, it's the true ending ig
 
     return
