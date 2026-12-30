@@ -66,10 +66,10 @@ define gui.name_text_font = "bernhardmodernbold.ttf"
 define gui.interface_text_font = "bernhardmodern.ttf"
 
 ## The size of normal dialogue text.
-define gui.text_size = 32
+define gui.text_size = 35
 
 ## The size of character names.
-define gui.name_text_size = 48
+define gui.name_text_size = 40
 
 ## The size of text in the game's user interface.
 define gui.interface_text_size = 37
@@ -106,7 +106,7 @@ define gui.textbox_yalign = 1.0
 
 ## The placement of the speaking character's name, relative to the textbox.
 ## These can be a whole number of pixels from the left or top, or 0.5 to center.
-define gui.name_xpos = 270
+define gui.name_xpos = 25
 define gui.name_ypos = 0
 
 ## The horizontal alignment of the character's name. This can be 0.0 for left-
@@ -130,11 +130,11 @@ define gui.namebox_tile = False
 ## The placement of dialogue relative to the textbox. These can be a whole
 ## number of pixels relative to the left or top side of the textbox, or 0.5 to
 ## center.
-define gui.dialogue_xpos = 302
+define gui.dialogue_xpos = 55
 define gui.dialogue_ypos = 57
 
 ## The maximum width of dialogue text, in pixels.
-define gui.dialogue_width = 837
+define gui.dialogue_width = 1350
 
 ## The horizontal alignment of the dialogue text. This can be 0.0 for left-
 ## aligned, 0.5 for centered, and 1.0 for right-aligned.
@@ -411,70 +411,3 @@ define gui.nvl_button_xalign = 0.0
 ## www.renpy.org/doc/html/style_properties.html#style-property-language
 
 define gui.language = "unicode"
-
-
-################################################################################
-## Mobile devices
-################################################################################
-
-init python:
-
-    ## This increases the size of the quick buttons to make them easier to touch
-    ## on tablets and phones.
-    @gui.variant
-    def touch():
-
-        gui.quick_button_borders = Borders(45, 16, 45, 0)
-
-    ## This changes the size and spacing of various GUI elements to ensure they
-    ## are easily visible on phones.
-    @gui.variant
-    def small():
-
-        ## Font sizes.
-        gui.text_size = 34
-        gui.name_text_size = 41
-        gui.notify_text_size = 29
-        gui.interface_text_size = 34
-        gui.button_text_size = 34
-        gui.label_text_size = 39
-
-        ## Adjust the location of the textbox.
-        gui.textbox_height = 270
-        gui.name_xpos = 90
-        gui.dialogue_xpos = 102
-        gui.dialogue_width = 1238
-
-        ## Change the size and spacing of various things.
-        gui.slider_size = 41
-
-        gui.choice_button_width = 1395
-        gui.choice_button_text_size = 34
-
-        gui.navigation_spacing = 23
-        gui.pref_button_spacing = 12
-
-        gui.history_height = 214
-        gui.history_text_width = 777
-
-        gui.quick_button_text_size = 23
-
-        ## File button layout.
-        gui.file_slot_cols = 2
-        gui.file_slot_rows = 2
-
-        ## NVL-mode.
-        gui.nvl_height = 192
-
-        gui.nvl_name_width = 344
-        gui.nvl_name_xpos = 366
-
-        gui.nvl_text_width = 1030
-        gui.nvl_text_xpos = 389
-        gui.nvl_text_ypos = 6
-
-        gui.nvl_thought_width = 1395
-        gui.nvl_thought_xpos = 23
-
-        gui.nvl_button_width = 1395
-        gui.nvl_button_xpos = 23

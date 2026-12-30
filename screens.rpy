@@ -37,9 +37,10 @@ screen namestyle():
         xalign 0.5
         yalign 0.5
 
-        text "{size=50}Viewers can choose whether the names of our fellow characters\nwill follow their object names themselves, or use human-style\nnames if you wish for total immersion. What will it be?{/size}"
+        text "{size=50}Viewers can choose whether the names of our fellow characters will\nfollow their object names themselves, or use human-style names if\nthat satisfies them more.\n\nWhat will it be?{/size}"
 
-        textbutton "Object (Danger Sign, Bell)":
+        textbutton "» Object (Danger Sign, Mayor Bell, Officer Phonograph)":
+            text_color "#f2f2f2"
             action [
                 SetField(persistent, "name_style", "obj"),
                 SetField(persistent, "name_style_chosen", True),
@@ -47,7 +48,8 @@ screen namestyle():
             ]
             at button_zoom
 
-        textbutton "Realistic (Berry, Lumi)":
+        textbutton "» Realistic (Berry Wornning, Mayor Valinen, Officer Vaara)":
+            text_color "#f2f2f2"
             action [
                 SetField(persistent, "name_style", "real"),
                 SetField(persistent, "name_style_chosen", True),
@@ -204,6 +206,7 @@ style say_label:
     properties gui.text_properties("name", accent=True)
     xalign gui.name_xalign
     yalign 0.5
+    color "#8c8c8c"
 
 style say_dialogue:
     properties gui.text_properties("dialogue")
@@ -289,8 +292,6 @@ style choice_button_text is default:
 ## menus.
 
 screen quick_menu():
-
-    ## Ensure this appears on top of other screens.
     zorder 100
 
     if quick_menu:
@@ -298,13 +299,14 @@ screen quick_menu():
         hbox:
             style_prefix "quick"
             style "quick_menu"
+            spacing 20
 
-            textbutton _("Back") action Rollback()
-            textbutton _("History") action ShowMenu('history')
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Save") action ShowMenu('save')
-            textbutton _("Options") action ShowMenu('preferences')
+            textbutton _("Back") action Rollback() text_color "#969696" at button_zoom
+            textbutton _("History") action ShowMenu('history') text_color "#969696" at button_zoom
+            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True) text_color "#969696" at button_zoom
+            textbutton _("Auto") action Preference("auto-forward", "toggle") text_color "#969696" at button_zoom
+            textbutton _("Save") action ShowMenu('save') text_color "#969696" at button_zoom
+            textbutton _("Options") action ShowMenu('preferences') text_color "#969696" at button_zoom
 
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
@@ -327,6 +329,7 @@ style quick_button:
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
+    size 24
 
 
 ################################################################################
@@ -1566,22 +1569,6 @@ style pref_vbox:
 
 ## Since a mouse may not be present, we replace the quick menu with a version
 ## that uses fewer and bigger buttons that are easier to touch.
-screen quick_menu():
-    variant "touch"
-
-    zorder 100
-
-    if quick_menu:
-
-        hbox:
-            style "quick_menu"
-            style_prefix "quick"
-
-            textbutton _("Back") action Rollback()
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Menu") action ShowMenu()
-
 
 style window:
     variant "small"
@@ -1671,18 +1658,18 @@ style slider_slider:
 
 screen popup(message):
     zorder 100
-
     text "[message]":
-       at msg_fade
-       size 20
-       color "#36454F"
-       outlines [(2, "#FFFFFF", 1, 1) ] 
+        size 30
+        color "#f5f4f4"
+        font "fonts/bernhardmodernbold.ttf"
+        outlines [(3, "#858585", 0, 0)]
+        at msg_fade
 
     timer 3.0 action Hide("popup")
 
 transform msg_fade:
-    xalign 0.03
-    yalign 0.04
+    xpos 22
+    ypos 22
     on show:
         alpha 0.0
         linear 0.3 alpha 1.0
