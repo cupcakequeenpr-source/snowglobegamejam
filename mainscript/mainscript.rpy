@@ -344,19 +344,120 @@ label postoffice:
     window show
     "Soon I found myself standing sternly in front of the new workplace I would clock in if I sure am staying."
     "The building was quaint and built with angrily red brick. There's also a small sign above the door that reads 'Lumikylä Post Office.'"
+    "I opened the door and stepped inside, where a postal worker was sorting through letters and packages."
+    pw "Oh, hello there! Do you need assistance?"
+    "He looked up from his work, and gave me a warm smile."
+    bw "Yes, I was told to come here for work. I'm a mailman by trade."
+    pw "Perfect! We could use another mailman around here. Are you interested in the position?"
+    bw "Not sure yet. Could you tell me more about the job? Where would you have me deliver mail to?"
+    pw "Of course! You'll be delivering mail here in Lumikylä, its really straightforward. It's a small town, so the system is simple."
+    "He hands me a pamphlet with information about the job, including the routes and schedules, and onboarding papers."
+    extends "I take a look at the pamphlet, and it seems like a decent job. The pay is fair, and the work is not too demanding. But he feels eager to have me sign."
+    bw "Do I ever have to leave the town? To recieve imports from other towns?"
+    "What? This town has no imports? That seems odd. How can a town survive without imports or exports?"
+    pw "No, not at all. Everything is handled within the town."
+    "My suspicion grows. Everything I'm seeing is too perfect. Too convenient. Too... unnatural."
+    bw "Sorry, I'm confused. How do you receive mail from outside the town?"
+    pw "Huh? There isn't any mail from outside the town. We only take care of our own mail here."
+    "I stared at him, trying to process what he just said. It doesn't make sense. How can a town survive without any contact with the outside world? And why is this so normal to everyone here?"
+    bw "That doesn't creep you out? I mean, what if someone outside the town needs to send mail to someone here?"
+    pw "I guess we would take care of that if it ever happened, but it never has. And frankly, I don't think it ever will, feels unnecessary to worry about it."
+    extends "So are you going to take the job or not? I really would like you to start as soon as possible."
+    "Jeez. Something's really wrong if they hired me on the spot without any background checks or interviews. These people are too trusting, or maybe too desperate. I don't know which is worse."
+    "As I'm preparing to respond, the door opens and the cop from earlier comes in, interrupting our conversation."
+    p1 "Hey, [bwshort], the mayor said your lodging is ready. You can follow me to your new home."
+    "New home? I didn't even agree to stay here yet. I was just trying to figure out how to leave."
+    bw "Can I have a moment to think about this? I haven't decided if I want to stay here or not."
+    p1 "Of course, take your time. But I suggest you make a decision soon, as the mayor is eager to have you settled in."
+    "I don't know what to do. On one hand, I want to leave and find my way back home. On the other hand, this town seems too perfect to just walk away from. I need to make a decision."
+    extends "I can have a picturesque home, a job, and a community that seems to care about me. But at what cost? I don't know if I can trust these people or if there's something more occuring. It could just be too good to be true."
 
-    ##Chats with postal worker (also can have no sprite) and offers job, then the officer (or another random local) comes in saying lodging is ready, then major choice occurs
+    menu:
+        "Follow the officer to your new home.":
+            p1 "Alright, let's go. Your new home is just down the street."
+            show screen popup("You decided to stay in Lumikylä.")
+            jump stayending
+        "Rally the locals to leave with you and try to find the truth.":
+            bw "Sorry, I can't stay here. I need to get back to my family and my life. Thanks though, I appreciate the offer."
+            show screen popup("You decided to challenge the status quo and seek the truth.")
+            jump actending
+
     ##Follow him to new home and stay forever in the boring cycle, or (see actending)
 
-    ## here just some chatter before they take protag to new home
-
 label stayending:
+    window hide
+    pause 0.7
+    scene bg newhome
+    show film at bln_add
+    with dissolve
+    pause 1.7
+    window show
+    "After a moment of contemplation, I decided to follow the officer to my new home. The thought of having a place to stay and a job to do was too tempting to resist."
+    "I've dealt with enough uncertainty and confusion, and I just want to settle down and have some stability in my life. Maybe this is for the better."
+    
+    pl "Welcome to your new home, [bwshort]! I hope you enjoy Lumikylä. There's truly no place like it."
+    bw "Thanks, [plcasual]."
+    "The officer gave me a tour of the house, showing me the cozy living room, the kitchen, and the bedroom. It was a small but comfortable place, and I can see myself living here for a long time."
+    "He also introduced me to some of the neighbors, who were all friendly and welcoming. It felt good to be part of a community again."
+    "He leaves me to settle in, and I take a moment to look around my new home. It's not what I expected, but maybe that's a good thing. Sometimes, change is good I suppose."
+    "My mind races, thinking about the future and what it holds. I don't know if I'll ever find my way back home, but for now, I'm content to stay here and make a life for myself in Lumikylä."
+    extends "My eyes close as I drift off to sleep, feeling a sense of peace and belonging that I haven't felt in a long time."
 
+    window hide
+    pause 0.7
+    scene bg postoffice
+    show film at bln_add
+    with dissolve
+    pause 1.7
+    window show
+    "Days turned into weeks, and weeks turned into months. I settled into my new life in Lumikylä, working as a mailman and becoming part of the community."
+    "Life was simple, but fulfilling. I found joy in the little things, like delivering letters and packages to the residents, and seeing their smiles when they received them."
+    pw "Great job today, [bwshort]! The residents really appreciate your hard work."
+    bw "Thanks. It's been a pleasure working here."
+
+    if attitude >= 1:
+        "I even made some friends along the way, like the postal worker and the officer who helped me when I first arrived. They were always there to lend a hand or offer advice."
+        pl "Hey, [bwshort], want to grab a cup of coffee after work?"
+        bw "Sure, that sounds great."
+    if attitude <= 0:
+        "I kept to myself mostly, but I still found comfort in the routine of my job and the beauty of the town."
+        "It's a quiet life, but it's mine. But I can't help but wonder what else is out there, beyond the borders of Lumikylä. Oh well, I suppose I'll never know."
+
+
+    window hide
+    pause 0.7
+    scene bg mainstreet
+    show film at bln_add
+    with dissolve
+    pause 1.7
+    window show
+
+    "I realized that there aren't any seasons here, and the weather is always cold and snowy. But I don't mind. It's a small price to pay for the peace in this town."
+    "The mayor stands beside me, smiling warmly."
+    vh "I'm glad you decided to stay, [bwshort]. Lumikylä is lucky to have you."
+    extends "It's so funny, just a few months ago you ran in here, desperate to leave, rambling about your family and life, and now you're a vital part of our community."
+    bw "Was I? I thought I've always been here."
+    "The mayor's taken aback for a moment, but shrugs her doubts off."
+    "Maybe I was lying to myself back then. What family? I don't know anymore."
+    "Not like it matters. I have a home, a job, and a community that cares about me. That's all I need."
+    if attitude >= 2:
+        "The mayor leans on my shoulder, she's grown to trust me."
+        vh "If you ask me [bwshort], this is where you belong."
+        bw "I think you're right."
+ 
+
+    "We sip our coffee on the busy street, and I notice an cuckoo bird staring into my very being from the top of the sweet shop."
+    "It's judging, and it feels so personal. I feel my hands clamming up. Why does this random bird have such an affect on me?"
+    "I gulp in this strange staring contest and I blink. It's gone now. Did I imagine this?"
+    vh "You alright?"
+    "I fake a smile, no one needs to worry about me."
+    bw "Of course. Why wouldn't I be?"
+
+    ##ends with a zoomout of snowglobe showing he's trapped
     ##Berry decides to stay after all (Not the intended ending, maybe ends off weirdly)
 
 label actending:
 
-    ##Cuppy's Idea: Start questioning and find the truth behind this town yourself
     ##Icey's Idea: Try rallying the locals to leave with you, maybe fail, and just run to nowhere, but then hit an invisible barrier
     ##Whatever it is, it's the true ending ig
 

@@ -54,6 +54,7 @@ define pl = Character("Officer")
 define pla = Character("[plshort]")
 define vh = Character("[vhfull]")
 define pc = Character("Girl")
+define pw = Character("Postal Worker")
 define intr = Character(
     None,
     window_background=None,
