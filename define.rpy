@@ -64,12 +64,19 @@ define intr = Character(
     what_text_align=0.5,
 )
 
+### Sprites
+
+image pl neutral = "images/eino/pl_neutral.png"
+image pl smile = "images/eino/pl_smile.png"
+image pl boast = "images/eino/pl_boast.png"
+
 ### BGs
 
 image bg black = "images/bg_black.png"
 image bg snowyforest = "images/backgrounds/forest.png"
 image bg sky = "images/backgrounds/sky.png"
 image bg mainstreet = "images/backgrounds/village.png"
+image bg mayrhall = "images/backgrounds/office.png"
 
 ### CGs
 image cg bw = "images/cg/cg_bw.png"

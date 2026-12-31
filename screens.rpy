@@ -263,10 +263,15 @@ style input:
 screen choice(items):
     style_prefix "choice"
 
+    add "#00000099" at choice_dim
+
     vbox:
         for i in items:
             textbutton i.caption action i.action
 
+transform choice_dim:
+    alpha 0.0
+    linear 0.25 alpha 0.86
 
 style choice_vbox is vbox
 style choice_button is button
