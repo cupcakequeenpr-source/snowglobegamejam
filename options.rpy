@@ -37,13 +37,17 @@ define config.version = "1.0.0"
 ## Text that is placed on the game's about screen. Place the text between the
 ## triple-quotes, and leave a blank line between paragraphs.
 
-define gui.about = _p("""Made by Team Cup of Snow for the {a=https://itch.io/jam/deadstray-studios-winter-2026-jam/}DeadStray Studios - Winter 2026 Jam{/a}. Heavily inspired by the anthology television series "The Twilight Zone" by Rod Serling, airing from 1959 to 1964.
+define gui.about = _p("""Made by Team Cup of Snow for the {a=https://itch.io/jam/deadstray-studios-winter-2026-jam/}DeadStray Studios - Winter 2026 Jam{/a}. Heavily inspired by the anthology television series {i}The Twilight Zone{/i} by Rod Serling, airing from 1959 to 1964.
 
 Music and SFX mostly taken from Pixabay, Freesound, YouTube, and other sources. Credits to their original owners.
 
-Writing and some Programming done by cuppy.
+Popup system inspired by Telltale's {i}The Walking Dead{/i}.
 
-Writing, Programming, Art, and Sound Design done by Icey.
+{color=#505050}Writing:{/color} Icey, Cuppy
+
+{color=#505050}Programming:{/color} Icey, Cuppy
+
+{color=#505050}Art & Sound Design:{/color} Icey
 """)
 
 
