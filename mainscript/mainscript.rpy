@@ -638,7 +638,7 @@ label actending:
             "The eye doesn't blink or stand down. It towers over us."
             "This thing, this town, it wont rule me."
             extends "I'll be damned if I let it."
-            jump stinger1
+            jump stinger2
         else:  
             ##mayor does not believe, only minority of town comes along   
             show screen popup("The mayor does not believe you.")
@@ -688,7 +688,7 @@ label actending:
             "The eye doesn't blink or stand down. It towers over us."
             "This thing, this town, it wont rule me."
             extends "I'll be damned if I let it."
-            jump stinger1
+            jump stinger2
 
 
     if attitude <= 0:
@@ -746,7 +746,7 @@ label actending:
         "The eye doesn't blink or stand down. It towers over me."
         "This thing, this town, it wont rule me."
         extends "I'll be damned if I let it."
-        jump stinger1
+        jump stinger2
 
 
     ##Icey's Idea: Try rallying the locals to leave with you, maybe fail, and just run to nowhere, but then hit an invisible barrier, breaks down mentally, and an eye pops up in the sky (very paranormal vibes)
