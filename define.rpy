@@ -70,6 +70,11 @@ image pl neutral = "images/eino/pl_neutral.png"
 image pl smile = "images/eino/pl_smile.png"
 image pl boast = "images/eino/pl_boast.png"
 
+image vh neutral = "images/lumi/vh_neutral.png"
+image vh smile = "images/lumi/vh_smile.png"
+image vh boast = "images/lumi/vh_boast.png"
+image vh lean = "images/lumi/vh_lean.png"
+
 ### BGs
 
 image bg black = "images/bg_black.png"
@@ -77,6 +82,8 @@ image bg snowyforest = "images/backgrounds/forest.png"
 image bg sky = "images/backgrounds/sky.png"
 image bg mainstreet = "images/backgrounds/village.png"
 image bg mayrhall = "images/backgrounds/office.png"
+image bg postoffice = "images/backgrounds/postoffice.png"
+image bg flatlands = "images/backgrounds/flatlands.png"
 
 ### CGs
 image cg bw = "images/cg/cg_bw.png"

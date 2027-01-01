@@ -39,7 +39,7 @@ define config.version = "1.0.0"
 
 define gui.about = _p("""Made by Team Cup of Snow for the {a=https://itch.io/jam/deadstray-studios-winter-2026-jam/}DeadStray Studios - Winter 2026 Jam{/a}. Heavily inspired by the anthology television series {i}The Twilight Zone{/i} by Rod Serling, airing from 1959 to 1964.
 
-Music and SFX mostly taken from Pixabay, Freesound, YouTube, and other sources. Credits to their original owners.
+Music, SFX, and assets taken from Pixabay and YouTube. Credits to their original owners.
 
 Popup system inspired by Telltale's {i}The Walking Dead{/i}.
 
