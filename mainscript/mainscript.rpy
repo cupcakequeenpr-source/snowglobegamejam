@@ -548,6 +548,256 @@ label actending:
     bw "I apologize to tell you this [plfull], but I'm not going to."
     show screen popup("You decided to challenge the status quo and seek the truth.")
 
+    show pl neutral:
+        xalign 0.5
+        yalign 1.0
+    with dissolve
+    pla "Oh. Are you sure?"
+    bw "Devastatingly sure, [plfull]. I don't belong here."
+    pla "I'm so sorry you feel that way. You should know, Lumikylä always has room for you."
+    "I roll my eyes. He seriously needs to stop this facade. Does he not question a single thing about his strange life here?"
+    bw "Do you both not wonder why you've never left this town? Is there anything to your life OUTSIDE of your job?"
+    extend "Please, just think about this for one moment."
+
+    if attitude >= 1:
+        show screen popup("[plfull] and [pw] believes you.")
+        "[plfull] stands in utter shock, he's doubting his entire existence."
+        show pl confused:
+            xalign 0.5
+            yalign 1.0
+        with dissolve
+        pla "I... suppose you're right. Maybe there could be more out there. But how does this work? The roads are always closed down, it's not like we can leave."
+        pw "Well, my route always ends at the edge of the town. There are footpaths out there, but I have never bothered to ponder where they lead."
+        pla "I trust you, [bwshort]."
+        bw "I'm going to the Christmas party to see if we can get more people to help us leave. Stay out here and get ready to go."
+        "The officer nods, ready to bear arms if need be, while the postal worker hurries to back to gather his belongings."
+        "Atleast I'm not alone in realizing this town is otherworldly, but it's all they know."
+        hide pl confused
+
+
+        scene bg mainstreet
+        show film at bln_add
+        with dissolve
+        pause 1.7
+        window show
+
+        "I shuffle through the crowd, the street is decorated with streamers and wreaths celebrating the holiday."
+        "The mayor mingles with her cabinet, when she spots me scanning the crowd."
+        show vh happy:
+            xalign 0.5
+            yalign 1.0
+        with dissolve
+        vh "Hey! [bwshort]! Please, come over!"
+        "I oblige with the mayor's request, navigating my way to her."
+        bw "Hello [vhfull]. I would say it's a pleasure to see you, but that would be false. I need to speak with you about something serious, alone."
+        "The mayor is taken aback, but wishes to appease me, so she steps aside from her followers, and contains herself."
+        show vh neutral:
+            xalign 0.5
+            yalign 1.0
+        with dissolve
+        vh "Is something not up to par?"
+        bw "No, I appreciate all you have done for me. However, you and I both know, this town is special-"
+        vh "Well of course it is! It's Lumikylä-"
+        "The mayor begins tripping over her words, eager to amend my concerns."
+        bw "[vhfull], please, let me explain. When I arrived here, all I wanted to do, was go home. Not out of hatred for this town, but in sheer need."
+        extend "But not a soul could tell me a way to leave. You, the mayor, couldn't come up with an exit plan either."
+        bw "But then I realized why this town is so strange. No one, not even you, has made an attempt to leave."
+        "I lock eyes with the mayor, as intently as she was with me when I arrived, in a last ditch effort to convince her."
+        bw "I am going to leave, with or without you. You as the mayor, in order to serve your citizens, needs to give them the truth about their home, and what lies outside of it."
+        "Her eyes water and fidget on everything but me. She struggles to swallow her pride."
+
+        if attitude >=2:
+            ##mayor believes u, so majority of town does as well
+            show screen popup("The mayor believes you.")
+            vh "So how do you suppose we go about this, [bwfull]."
+            bw "We're going to need all the people we can. There's an old footpath near the edge of town that we can go down."
+            vh "Alright, I can gather my folks, and we will head down there together."
+            hide vh neutral
+            "She disappears into the crowd, and just a few moments later, returns with a crew of all different professions, ready to head down to the border."
+            "The postal worker and officer approach as well, ready for whatever is ahead for us."
+            "We can only hope it is good."
+
+            scene bg edgeoftown
+            show film at bln_add
+            with dissolve
+            pause 1.7
+            window show
+            "The silence here is deafening, with the cold wind and locals accompanying me and the bright sun beaming into my eyes."
+            pla "So this is the path, there's not much out here."
+            bw "Well, would you like to find out?"
+            pla "Might as well."
+            "There's nothing left to do here but run."
+            "Me and what feels like the entire town, run."
+            "So I run. I go as fast as these old legs will take me. My body tires, but I reject its need to stop."
+            "I hear the echoes of my girl's laugh, and the smell of my mother's cooking."
+            "All I want is be back there."
+            "Thump."
+            "We all stop our run, and are bamboozled to how we've stopped."
+            "The officer steps to the edge, only to see it the land has stopped. It's like the world stopped generating. There's an empty void."
+            pla "I don't believe it..."
+            "The post officer cowers in horror of our reality. There's nothing outside of Lumikya. No world."
+            "My world crumbles in just a second."
+            bw "There is no way out, is there?"
+            "The mayor shakes her head in disapproval."
+            "I have a loss of words. This simply cant be. This cannot be my reality."
+            "So I call out to world."
+            bw "You're playing with us, right?"
+            vh "Maybe there's a logical explanation behind this, it's quite possible something happened?"
+            "I rub my eyes repeatedly, maybe I am just going insane."
+            "Yet still, there's an emptiness in the road. The terrain just ends."
+            "The officer attempts to shoot the void, hoping we can find any semblance of reality. Yet, the bullet doesn't bounce, doesn't crumple, it goes through the void, and ceases to exist."
+            "We're in some sort of sick joke."
+            extend "And so, I start praying. To any God. To anyone that would listen."
+            "When I open my eyes again, there's an eye in the sky, with it's sole focus on us."
+            pw "Oh my..."
+            "I feel captive to it's stare, as if there's nothing else in the world to look at, and yet I don't blink."
+            "I hear a few people running back to town, while me, the mayor, and the officer continue this stare down."
+            "The eye doesn't blink or stand down. It towers over us."
+            "This thing, this town, it wont rule me."
+            extend "I'll be damned if I let it."
+
+            scene bg snowglobe:
+                xalign 0.5
+                yalign 0.5
+                zoom 1.25
+                ease 10.0 zoom 1.0
+            with fade
+
+            jump stinger2
+        else:  
+            ##mayor does not believe, only minority of town comes along   
+            show screen popup("The mayor does not believe you.")
+            vh "This is preposterous, [bwfull]. I think you may need to see the doctor, you sound unwell."
+            "She avoids eye contact again. She knows I'm right, but cannot bring herself to accept reality."
+            bw "Well, I'm leaving, [vhfull]. It was a pleasure to make your acquaintance."
+            "She opens her mouth, only to bite her tongue. She watches me leave, full of fear."
+            hide vh neutral
+            "I rush ahead to find the postal worker and officer. "
+            pla "How did it go with the mayor? Were you able to get anyone else to help us?"
+            bw "Unfortunately, no. But, I don't think we need them. Let them live in their lies."
+            "We head for the border, ready for whatever is ahead for us."
+            "We can only hope it is good."
+
+            scene bg edgeoftown
+            show film at bln_add
+            with dissolve
+            pause 1.7
+            window show
+            "The silence here is deafening, with the cold wind and few locals accompanying me and the bright sun beaming into my eyes."
+            pla "So this is the path, there's not much out here."
+            bw "Well, would you like to find out?"
+            pla "Might as well."
+            "There's nothing left to do here but run."
+            "Me, the officer, postal worker, and the few locals they gathered, run."
+            "So I run. I go as fast as these old legs will take me. My body tires, but I reject its need to stop."
+            "I hear the echoes of my girl's laugh, and the smell of my mother's cooking."
+            "All I want is be back there."
+            "Thump."
+            "We all stop our run, and are bamboozled to how we've stopped."
+            "The officer steps to the edge, only to see it the land has stopped. It's like the world stopped generating. There's an empty void."
+            pla "I don't believe it..."
+            "The post officer cowers in horror of our reality. There's nothing outside of Lumikya. No world."
+            "My world crumbles in just a second."
+            bw "There is no way out, is there?"
+            "I have a loss of words. This simply cant be. This cannot be my reality."
+            "So I call out to world."
+            bw "You're playing with us, right?"
+            "I rub my eyes repeatedly, maybe I am just going insane."
+            "Yet still, there's an emptiness in the road. The terrain just ends."
+            "The officer attempts to shoot the void, hoping we can find any semblance of reality. Yet, the bullet doesn't bounce, doesn't crumple, it goes through the void, and ceases to exist."
+            "We're in some sort of sick joke."
+            extend "And so, I start praying. To any God. To anyone that would listen."
+            "When I open my eyes again, there's an eye in the sky, with it's sole focus on us."
+            pw "Oh my..."
+            "I feel captive to it's stare, as if there's nothing else in the world to look at, and yet I don't blink."
+            "I hear the post office worker running back to town, while me and the officer continue this stare down."
+            "The eye doesn't blink or stand down. It towers over us."
+            "This thing, this town, it wont rule me."
+            extend "I'll be damned if I let it."
+
+            scene bg snowglobe:
+                xalign 0.5
+                yalign 0.5
+                zoom 1.25
+                ease 10.0 zoom 1.0
+            with fade
+
+
+            jump stinger2
+
+
+    if attitude <= 0:
+        ##nobody believes you, you take on the barrier alone
+        show screen popup("[plfull] and [pw] refuse to believe you.")
+        "[plfull] tries to comprehend what I'm suggesting, but only lets out an awkward chuckle."
+        pla "I..."
+        "He pauses, choosing his next words carefully."
+        pla "I don't want to offend you, [bwfull], but you sound like you need a cup of hot cocoa."
+        "The postman shrugs the idea off, and disappears into the back of the post office."
+        pla "Me, the mayor, we just want you to be happy. I don't know what we've done to make you so distrustful."
+        "He's genuinely disappointed with me, almost as if he has completely given up in trying to assist me."
+        pla "I'm going to go... I hope you'll come to your senses, [bwfull]."
+        "Great. I'm all alone in this insanity. If I cannot convince them, there's no hope in convincing the mayor."
+        hide pl neutral
+        "I figure the best thing to do is walk till I reach the end of the town."
+
+        scene bg mainstreet
+        show film at bln_add
+        with dissolve
+        pause 1.7
+        window show
+
+        "I step out of the post office and shuffle through the crowd, the street is decorated with streamers and wreaths celebrating the holiday."
+        "The mayor mingles with her cabinet, when she spots me passing through."
+        show vh happy:
+            xalign 0.5
+            yalign 1.0
+        with dissolve
+        vh "Hey! [bwshort]! Please, come over!"
+        "I ignore the mayor, and head straight for the edge of town."
+        hide vh happy
+
+        scene bg edgeoftown
+        show film at bln_add
+        with dissolve
+        pause 1.7
+        window show
+        "The silence here is deafening, with only the cold wind accompanying me and the bright sun beaming into my eyes."
+        "There's nothing left to do here but run."
+        "Run home, to my family, to my life."
+        "So I run. I go as fast as these old legs will take me. My body tires, but I reject its need to stop."
+        "I hear the echoes of my girl's laugh, and the smell of my mother's cooking."
+        "All I want is be back there."
+        "Thump."
+        "My body topples over. It appears I've hit something, but nothing is there, just the edge of the world."
+        bw "Am I seeing things? Where did the rest of the road go?"
+        "I attempt to walk straight, but my foot hits the barrier as well."
+        bw "An invisible force field? Seriously?"
+        "My world crumbles in just a second."
+        extend "There is no way out, is there?"
+        "I have a loss of words. This simply cant be. This cannot be my reality."
+        "So I call out to world."
+        bw "You're playing with me, right?"
+        "I rub my eyes repeatedly, hoping maybe I am just going insane."
+        "Yet still, there's an emptiness in the road. The terrain just ends."
+        extend "And so, I start praying. To any God. To anyone that would listen."
+        "When I open my eyes again, there's an eye in the sky, with it's sole focus on me."
+        "Regret, fear, denial, doubt, all wash over me."
+        "And somehow, I dont cower in fear, I dont bend to it's will. I stare only in defiance."
+        "The eye doesn't blink or stand down. It towers over me."
+        "This thing, this town, it wont rule me."
+        extend "I'll be damned if I let it."
+
+        scene bg snowglobe:
+            xalign 0.5
+            yalign 0.5
+            zoom 1.25
+            ease 10.0 zoom 1.0
+        with fade
+
+        jump stinger2
+
+
     ##Icey's Idea: Try rallying the locals to leave with you, maybe fail, and just run to nowhere, but then hit an invisible barrier, breaks down mentally, and an eye pops up in the sky (very paranormal vibes)
     ##Zoom out to snowglobe
     ##Whatever it is, it's the true ending ig
